@@ -29,7 +29,7 @@
 #include "flash_next/weight_source.hpp"
 
 namespace exl3 = gufo::ext::qwen38_flash_next_exl3;
-namespace flash_next = gufo::models::qwen38_flash_next;
+namespace flash_next = gufo::models::qwen4exp;
 using gufo::core::SessionMode;
 
 namespace {
