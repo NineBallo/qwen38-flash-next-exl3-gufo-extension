@@ -16,6 +16,7 @@
 #include <cstdlib>
 #include <gufo/ext/families/qwen/control_tokens/control_tokens.hpp>
 #include <gufo/ext/families/qwen/models/flash_next/model.hpp>
+#include <gufo/ext/families/qwen/models/flash_next/traits.hpp>
 #include <gufo/ext/sampling.hpp>
 #include <memory>
 #include <optional>
@@ -173,6 +174,8 @@ int main(int argc, char** argv) {
   options.max_context = kContext;
   options.mtp_model_path = dir;  // the checkpoint's own MTP block
   options.decode_concurrency = 2;
+  options.traits = &gufo::models::qwen38_flash_next::Traits();
+  options.ops = &gufo::models::qwen38_flash_next::rocm::Ops();
   auto model = flash_next::Model::Load(dir, options, exl3::CreateExl3Stages(),
                                        exl3::CreateExl3WeightSource(), &error);
   if (!model) {
