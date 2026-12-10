@@ -13,7 +13,7 @@ EXL3 linears. `--speculative mtp` drafts from the checkpoint's own MTP block
 and needs no `--mtp-model`.
 
 ```sh
-gufo extension install qwen38_flash_next_exl3   # Linux, Gufo 831c55d3 or later
+gufo extension install qwen38_flash_next_exl3   # Linux, Gufo 4d83997a or later
 gufo model install flash-next-exl3-4bpw
 gufo serve llm --model flash-next-exl3-4bpw --speculative mtp --context 32768
 gufo prompt -m /path/to/4.05bpw_h6_ng6 -p "Hello" --think off --speculative mtp
